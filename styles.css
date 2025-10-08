@@ -1,0 +1,117 @@
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(to bottom, #ffcccc, #ccffcc);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: #ff6600;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+nav {
+    text-align: center;
+    padding: 10px;
+    background: #ffaa00;
+}
+
+nav button {
+    background: #ffcc00;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+nav button:hover {
+    background: #ffdd00;
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    display: none;
+    background: rgba(255,255,255,0.8);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+section.active {
+    display: block;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: 2px solid #ff6600;
+}
+
+button {
+    background: #ff6600;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff4400;
+}
+
+#bingoBoard {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.bingoCell {
+    width: 60px;
+    height: 60px;
+    background: #ffcc00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.bingoCell.marked {
+    background: #66ff66;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+.correct {
+    animation: bounce 1s;
+    color: green;
+}
+
+#lcmCanvas {
+    border: 2px solid #ff6600;
+    background: white;
+    margin: 20px 0;
+}

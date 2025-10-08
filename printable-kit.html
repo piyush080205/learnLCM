@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCM Printable Kit</title>
+    <link rel="stylesheet" href="print-styles.css">
+</head>
+<body>
+    <h1>LCM Printable Kit</h1>
+    <p>Print this page for hands-on LCM activities!</p>
+
+    <section class="print-page">
+        <h2>Venn Diagrams</h2>
+        <p>Use these to circle multiples of two numbers and find the LCM in the overlap.</p>
+        <div class="venn-container">
+            <svg width="400" height="300" viewBox="0 0 400 300">
+                <circle cx="150" cy="150" r="100" fill="rgba(0,0,255,0.3)" stroke="blue"/>
+                <circle cx="250" cy="150" r="100" fill="rgba(255,0,0,0.3)" stroke="red"/>
+                <text x="100" y="150" fill="blue">Multiples of A</text>
+                <text x="300" y="150" fill="red">Multiples of B</text>
+                <text x="200" y="150" fill="purple">LCM</text>
+            </svg>
+        </div>
+        <p>Numbers: ___ and ___</p>
+    </section>
+
+    <section class="print-page">
+        <h2>Number Line Sheets</h2>
+        <p>Mark multiples with different colors and find the first common one.</p>
+        <svg width="800" height="100">
+            <line x1="50" y1="50" x2="750" y2="50" stroke="black" stroke-width="2"/>
+            <text x="40" y="60">0</text>
+            <text x="750" y="60">50</text>
+            <!-- Ticks every 5 -->
+            <g id="ticks"></g>
+        </svg>
+        <p>Color key: Blue for ___, Red for ___, Purple for LCM.</p>
+    </section>
+
+    <section class="print-page">
+        <h2>Tower Blocks Diagrams</h2>
+        <p>Build towers of blocks representing multiples. Align them to find LCM height.</p>
+        <svg width="400" height="400">
+            <!-- Tower 1 -->
+            <rect x="50" y="350" width="50" height="50" fill="blue"/>
+            <rect x="50" y="300" width="50" height="50" fill="blue"/>
+            <rect x="50" y="250" width="50" height="50" fill="blue"/>
+            <text x="75" y="390" text-anchor="middle">A</text>
+            <!-- Tower 2 -->
+            <rect x="150" y="350" width="50" height="50" fill="red"/>
+            <rect x="150" y="300" width="50" height="50" fill="red"/>
+            <rect x="150" y="250" width="50" height="50" fill="red"/>
+            <rect x="150" y="200" width="50" height="50" fill="red"/>
+            <text x="175" y="390" text-anchor="middle">B</text>
+            <!-- LCM Tower -->
+            <rect x="300" y="350" width="50" height="50" fill="purple"/>
+            <rect x="300" y="300" width="50" height="50" fill="purple"/>
+            <rect x="300" y="250" width="50" height="50" fill="purple"/>
+            <rect x="300" y="200" width="50" height="50" fill="purple"/>
+            <rect x="300" y="150" width="50" height="50" fill="purple"/>
+            <text x="325" y="390" text-anchor="middle">LCM</text>
+        </svg>
+        <p>Blocks: ___ for A, ___ for B, ___ for LCM.</p>
+    </section>
+
+    <section class="print-page">
+        <h2>Puzzle Cards</h2>
+        <div class="card">
+            <p>Two friends meet every 4 days, another every 6 days. When will they all meet?</p>
+            <p>LCM of ___ and ___ = ___</p>
+        </div>
+        <div class="card">
+            <p>Buses leave every 5 and 7 minutes. Next common leave?</p>
+            <p>LCM of ___ and ___ = ___</p>
+        </div>
+        <div class="card">
+            <p>Garden watered every 3 or 4 days. Next common day?</p>
+            <p>LCM of ___ and ___ = ___</p>
+        </div>
+    <script>
+        // Generate ticks for number line
+        const ticksGroup = document.getElementById('ticks');
+        for (let i = 0; i <= 50; i += 5) {
+            const x = 50 + (i / 50) * 700;
+            const tick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            tick.setAttribute('x1', x);
+            tick.setAttribute('y1', 40);
+            tick.setAttribute('x2', x);
+            tick.setAttribute('y2', 60);
+            tick.setAttribute('stroke', 'black');
+            tick.setAttribute('stroke-width', '1');
+            ticksGroup.appendChild(tick);
+            if (i % 10 === 0) {
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', x);
+                text.setAttribute('y', 75);
+                text.setAttribute('text-anchor', 'middle');
+                text.textContent = i;
+                ticksGroup.appendChild(text);
+            }
+        }
+    </script>
